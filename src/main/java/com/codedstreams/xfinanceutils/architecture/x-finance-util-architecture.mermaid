@@ -1,0 +1,44 @@
+graph TB
+    subgraph "Client Applications"
+        A[Web App]
+        B[Mobile App]
+        C[Third Party Service]
+    end
+
+    subgraph "X-Finance-Util Platform"
+        D[Load Balancer]
+        E[API Gateway]
+        F[Authentication Service]
+        G[Rate Limiting Service]
+        H[Finance API Controller]
+        I[User Management Service]
+        J[Plan Management Service]
+        K[Payment Service]
+        L[Notification Service]
+    end
+
+    subgraph "Data Layer"
+        M[H2 Database]
+        N[Redis Cache]
+    end
+
+    subgraph "External Services"
+        O[Payment Gateway]
+        P[Email Service]
+    end
+
+    A --> D
+    B --> D
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    H --> I
+    H --> J
+    I --> M
+    J --> M
+    K --> O
+    L --> P
+    G --> N
+    F --> N

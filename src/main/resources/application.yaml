@@ -1,0 +1,50 @@
+server:
+  port: 8087
+#  servlet:
+#    context-path: /api/v1
+
+spring:
+  application:
+    name: x-finance-util
+
+  datasource:
+    url: jdbc:h2:file:./data/xfinancedb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+    hikari:
+      maximum-pool-size: 10  # Allows up to 10 concurrent connections
+      minimum-idle: 2
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console  # ⬅️ Console URL: http://localhost:8085/h2-console
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      sentinel:
+        username:
+
+xfinance:
+  jwt:
+    secret: TmVzdG9yQWxwSEtqdGZHRU1XRW5mSEpRTlNUd1NHcE5Q
+    expiration: 86400000
+  hmac:
+    secret: hmacSecretKey12345678901234567890!@
+  api:
+    version: v1
+
+logging:
+  level:
+    com.xfinance: DEBUG
+    org.springframework.security: DEBUG
